@@ -3,217 +3,306 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
 import * as THREE from 'three'
 
-function createFibonacciSpherePositions(count, radius) {
+function createOrbitHaloPositions(count, radius) {
   const positions = new Float32Array(count * 3)
   const goldenAngle = Math.PI * (3 - Math.sqrt(5))
 
   for (let i = 0; i < count; i += 1) {
-    const y = 1 - (i / (count - 1)) * 2
-    const ringRadius = Math.sqrt(Math.max(0, 1 - y * y))
+    const y = (1 - (i / (count - 1)) * 2) * 0.72
+    const ringRadius = Math.sqrt(Math.max(0.08, 1 - y * y * 0.85))
     const theta = goldenAngle * i
-    const radialJitter = radius + Math.sin(i * 12.9898) * 0.08
+    const r = radius + Math.sin(i * 9.73) * 0.12
 
-    positions[i * 3] = Math.cos(theta) * ringRadius * radialJitter
-    positions[i * 3 + 1] = y * radialJitter
-    positions[i * 3 + 2] = Math.sin(theta) * ringRadius * radialJitter
+    positions[i * 3] = Math.cos(theta) * ringRadius * r
+    positions[i * 3 + 1] = y * r * 0.65
+    positions[i * 3 + 2] = Math.sin(theta) * ringRadius * r
   }
 
   return positions
 }
 
+const TICK_COUNT = 24
+const TICK_RADIUS = 1.98
+const CARDINAL_ANGLES = [0, Math.PI / 2, Math.PI, (Math.PI * 3) / 2]
+const SATELLITE_ANGLES = [0.4, 2.5, 4.6]
+
 export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
+  const assemblyRef = useRef(null)
+  const knotGroupRef = useRef(null)
+  const ringARef = useRef(null)
+  const ringBRef = useRef(null)
+  const ringCRef = useRef(null)
+  const ticksRef = useRef(null)
+  const haloRef = useRef(null)
+  const impulseRef = useRef(0)
+  const { viewport } = useThree()
+
   const isLight = theme === 'light'
+
   const palette = useMemo(
     () =>
       isLight
         ? {
-            core: '#cfc1ab',
-            coreOpacity: 0.5,
-            coreMetalness: 0.28,
-            coreRoughness: 0.24,
-            inner: '#b48a4f',
-            innerMetalness: 0.8,
-            innerRoughness: 0.24,
-            innerEmissive: '#6e4f24',
-            innerEmissiveIntensity: 0.14,
-            cage: '#8f6c3c',
-            cageOpacity: 0.34,
-            ringA: '#8f6c3c',
-            ringAMetalness: 0.82,
-            ringARoughness: 0.28,
-            ringB: '#6e6a64',
-            ringBOpacity: 0.6,
-            nodes: '#856436',
-            nodesOpacity: 0.52,
+            knot: '#b8945d',
+            knotMetalness: 0.72,
+            knotRoughness: 0.24,
+            knotEmissive: '#4f3818',
+            knotEmissiveIntensity: 0.1,
+            knotWire: '#5e421c',
+            knotWireOpacity: 0.22,
+            innerCore: '#3c3935',
+            ringA: '#7d5a2b',
+            ringB: '#4f4c48',
+            ringBOpacity: 0.78,
+            ringC: '#8f6c3c',
+            ringCOpacity: 0.48,
+            ticks: '#5c4320',
+            beadA: '#6c4d22',
+            beadB: '#b8945d',
+            halo: '#7e5c2c',
+            haloOpacity: 0.48,
           }
         : {
-            core: '#17171f',
-            coreOpacity: 0.68,
-            coreMetalness: 0.78,
-            coreRoughness: 0.22,
-            inner: '#e0c392',
-            innerMetalness: 0.9,
-            innerRoughness: 0.2,
-            innerEmissive: '#4a3720',
-            innerEmissiveIntensity: 0.42,
-            cage: '#d6b98c',
-            cageOpacity: 0.22,
+            knot: '#1e1f28',
+            knotMetalness: 0.94,
+            knotRoughness: 0.16,
+            knotEmissive: '#2c2214',
+            knotEmissiveIntensity: 0.25,
+            knotWire: '#d6b98c',
+            knotWireOpacity: 0.28,
+            innerCore: '#e2c493',
             ringA: '#d6b98c',
-            ringAMetalness: 0.92,
-            ringARoughness: 0.24,
-            ringB: '#8f94a0',
-            ringBOpacity: 0.68,
-            nodes: '#e4cfa9',
-            nodesOpacity: 0.55,
+            ringB: '#a2a8b4',
+            ringBOpacity: 0.72,
+            ringC: '#d6b98c',
+            ringCOpacity: 0.36,
+            ticks: '#e0c392',
+            beadA: '#e8cfa4',
+            beadB: '#d6b98c',
+            halo: '#e5cca3',
+            haloOpacity: 0.5,
           },
     [isLight],
   )
-  const assemblyRef = useRef(null)
-  const coreRef = useRef(null)
-  const innerRef = useRef(null)
-  const cageRef = useRef(null)
-  const ringARef = useRef(null)
-  const ringBRef = useRef(null)
-  const nodesRef = useRef(null)
-  const { viewport } = useThree()
 
-  // Scale sculpture proportionally to the narrower viewport axis so orbital rings never clip even while orbiting
+  // Scale sculpture proportionally to narrower viewport axis so all 3 rings never clip
   const responsiveScale = useMemo(() => {
     const limitingAxis = Math.min(viewport.width, viewport.height)
-    return THREE.MathUtils.clamp(limitingAxis / 5.15, 0.54, 1.0)
+    return THREE.MathUtils.clamp(limitingAxis / 5.2, 0.52, 1.0)
   }, [viewport.width, viewport.height])
 
-  const nodeGeometry = useMemo(() => {
+  const haloGeometry = useMemo(() => {
     const geometry = new THREE.BufferGeometry()
-    const positions = createFibonacciSpherePositions(120, 2.02)
+    const positions = createOrbitHaloPositions(140, 2.08)
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
     return geometry
   }, [])
 
+  // Position 24 precision horology ticks once via InstancedMesh (single draw call)
+  useEffect(() => {
+    if (!ticksRef.current) return
+    const dummy = new THREE.Object3D()
+
+    for (let i = 0; i < TICK_COUNT; i += 1) {
+      const angle = (i / TICK_COUNT) * Math.PI * 2
+      const isMajor = i % 6 === 0
+      const radialOffset = TICK_RADIUS + (isMajor ? 0.015 : 0)
+
+      dummy.position.set(
+        Math.cos(angle) * radialOffset,
+        Math.sin(angle) * radialOffset,
+        0,
+      )
+      dummy.rotation.set(0, 0, angle)
+      dummy.scale.set(isMajor ? 1.85 : 1, isMajor ? 1.35 : 0.9, 1)
+      dummy.updateMatrix()
+      ticksRef.current.setMatrixAt(i, dummy.matrix)
+    }
+
+    ticksRef.current.instanceMatrix.needsUpdate = true
+  }, [])
+
   useEffect(() => {
     return () => {
-      nodeGeometry.dispose()
+      haloGeometry.dispose()
     }
-  }, [nodeGeometry])
+  }, [haloGeometry])
 
   useFrame((state, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05)
 
+    // Smooth pointer parallax on outer assembly
     if (assemblyRef.current) {
-      const targetX = reducedMotion ? 0 : state.pointer.y * 0.22
-      const targetY = reducedMotion ? 0 : state.pointer.x * 0.28
+      const targetX = reducedMotion ? 0 : state.pointer.y * 0.24
+      const targetY = reducedMotion ? 0 : state.pointer.x * 0.3
       assemblyRef.current.rotation.x = THREE.MathUtils.lerp(
         assemblyRef.current.rotation.x,
         targetX,
-        delta * 2.4,
+        delta * 2.5,
       )
       assemblyRef.current.rotation.y = THREE.MathUtils.lerp(
         assemblyRef.current.rotation.y,
         targetY,
-        delta * 2.4,
+        delta * 2.5,
       )
     }
 
     if (reducedMotion) return
 
-    if (coreRef.current) {
-      coreRef.current.rotation.y += delta * 0.14
-      coreRef.current.rotation.x += delta * 0.07
-    }
-    if (innerRef.current) {
-      innerRef.current.rotation.y -= delta * 0.24
-      innerRef.current.rotation.x += delta * 0.12
-    }
-    if (cageRef.current) {
-      cageRef.current.rotation.y -= delta * 0.11
-      cageRef.current.rotation.z += delta * 0.05
+    // Decay any click-triggered spin impulse smoothly back to ambient drift
+    impulseRef.current = THREE.MathUtils.lerp(impulseRef.current, 0, delta * 1.8)
+    const boost = 1 + impulseRef.current
+
+    if (knotGroupRef.current) {
+      knotGroupRef.current.rotation.y += delta * 0.22 * boost
+      knotGroupRef.current.rotation.x += delta * 0.08 * boost
     }
     if (ringARef.current) {
-      ringARef.current.rotation.z += delta * 0.16
+      ringARef.current.rotation.z += delta * 0.16 * boost
+      ringARef.current.rotation.x =
+        1.12 + Math.sin(state.clock.elapsedTime * 0.35) * 0.08
     }
     if (ringBRef.current) {
-      ringBRef.current.rotation.y -= delta * 0.12
+      ringBRef.current.rotation.y -= delta * 0.2 * boost
     }
-    if (nodesRef.current) {
-      nodesRef.current.rotation.y += delta * 0.045
-      nodesRef.current.rotation.x -= delta * 0.02
+    if (ringCRef.current) {
+      ringCRef.current.rotation.z -= delta * 0.07 * boost
+    }
+    if (haloRef.current) {
+      haloRef.current.rotation.y += delta * 0.055 * boost
     }
   })
 
+  const handleClick = (event) => {
+    if (reducedMotion) return
+    event.stopPropagation()
+    impulseRef.current = Math.min(impulseRef.current + 3.2, 6.0)
+  }
+
   const sculpture = (
-    <group ref={assemblyRef} scale={responsiveScale}>
-      {/* Faceted smoked sculptural outer core */}
-      <mesh ref={coreRef} renderOrder={2}>
-        <icosahedronGeometry args={[1.05, 1]} />
-        <meshPhysicalMaterial
-          color={palette.core}
-          metalness={palette.coreMetalness}
-          roughness={palette.coreRoughness}
-          transparent
-          opacity={palette.coreOpacity}
-          depthWrite={false}
-          flatShading
-        />
-      </mesh>
+    <group ref={assemblyRef} scale={responsiveScale} onClick={handleClick}>
+      {/* Central sculpted satin Torus Knot + fine geodesic wireframe overlay */}
+      <group ref={knotGroupRef}>
+        <mesh>
+          <torusKnotGeometry args={[0.68, 0.155, 160, 24, 2, 3]} />
+          <meshPhysicalMaterial
+            color={palette.knot}
+            metalness={palette.knotMetalness}
+            roughness={palette.knotRoughness}
+            emissive={palette.knotEmissive}
+            emissiveIntensity={palette.knotEmissiveIntensity}
+            clearcoat={0.55}
+            clearcoatRoughness={0.22}
+          />
+        </mesh>
 
-      {/* Brushed champagne/bronze inner octahedron visible through facets */}
-      <mesh
-        ref={innerRef}
-        scale={0.54}
-        rotation={[Math.PI / 4, Math.PI / 4, 0]}
-        renderOrder={1}
-      >
-        <octahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial
-          color={palette.inner}
-          metalness={palette.innerMetalness}
-          roughness={palette.innerRoughness}
-          emissive={palette.innerEmissive}
-          emissiveIntensity={palette.innerEmissiveIntensity}
-        />
-      </mesh>
+        {/* Precision architectural wireframe ribbon tracing the knot */}
+        <mesh scale={1.06}>
+          <torusKnotGeometry args={[0.68, 0.162, 110, 12, 2, 3]} />
+          <meshBasicMaterial
+            color={palette.knotWire}
+            wireframe
+            transparent
+            opacity={palette.knotWireOpacity}
+          />
+        </mesh>
 
-      {/* Geodesic architectural wireframe shell */}
-      <mesh ref={cageRef}>
-        <icosahedronGeometry args={[1.38, 1]} />
-        <meshBasicMaterial
-          color={palette.cage}
-          wireframe
-          transparent
-          opacity={palette.cageOpacity}
-        />
-      </mesh>
+        {/* Tiny precision anchor gem at exact geometric center */}
+        <mesh scale={0.19}>
+          <octahedronGeometry args={[1, 0]} />
+          <meshStandardMaterial
+            color={palette.innerCore}
+            metalness={0.9}
+            roughness={0.18}
+          />
+        </mesh>
+      </group>
 
-      {/* Primary brushed orbital ring */}
-      <mesh ref={ringARef} rotation={[1.18, 0.25, 0]}>
-        <torusGeometry args={[1.68, 0.012, 16, 128]} />
-        <meshStandardMaterial
-          color={palette.ringA}
-          metalness={palette.ringAMetalness}
-          roughness={palette.ringARoughness}
-        />
-      </mesh>
+      {/* Ring A: Primary chamfered armillary band with 4 cardinal beads */}
+      <group ref={ringARef} rotation={[1.12, 0.24, 0]}>
+        <mesh>
+          <torusGeometry args={[1.48, 0.02, 16, 128]} />
+          <meshStandardMaterial
+            color={palette.ringA}
+            metalness={0.86}
+            roughness={0.26}
+          />
+        </mesh>
+        {CARDINAL_ANGLES.map((angle) => (
+          <mesh
+            key={angle}
+            position={[Math.cos(angle) * 1.48, Math.sin(angle) * 1.48, 0]}
+          >
+            <sphereGeometry args={[0.048, 16, 16]} />
+            <meshStandardMaterial
+              color={palette.beadA}
+              metalness={0.9}
+              roughness={0.2}
+            />
+          </mesh>
+        ))}
+      </group>
 
-      {/* Secondary titanium/graphite orbital ring */}
-      <mesh ref={ringBRef} rotation={[0.52, 0.9, 0.65]}>
-        <torusGeometry args={[1.9, 0.008, 16, 128]} />
-        <meshStandardMaterial
-          color={palette.ringB}
-          metalness={0.85}
-          roughness={0.34}
-          transparent
-          opacity={palette.ringBOpacity}
-        />
-      </mesh>
+      {/* Ring B: Secondary tilted gimbal ring with 3 orbiting satellite nodes */}
+      <group ref={ringBRef} rotation={[0.45, 0.85, 0.55]}>
+        <mesh>
+          <torusGeometry args={[1.76, 0.011, 12, 128]} />
+          <meshStandardMaterial
+            color={palette.ringB}
+            metalness={0.78}
+            roughness={0.32}
+            transparent
+            opacity={palette.ringBOpacity}
+          />
+        </mesh>
+        {SATELLITE_ANGLES.map((angle) => (
+          <mesh
+            key={angle}
+            position={[Math.cos(angle) * 1.76, Math.sin(angle) * 1.76, 0]}
+          >
+            <octahedronGeometry args={[0.044, 0]} />
+            <meshStandardMaterial
+              color={palette.beadB}
+              metalness={0.88}
+              roughness={0.22}
+            />
+          </mesh>
+        ))}
+      </group>
 
-      {/* Sparse ordered Fibonacci point halo */}
-      <points ref={nodesRef} geometry={nodeGeometry}>
+      {/* Ring C: Outer graduated meridian dial with 24 instanced tick marks */}
+      <group ref={ringCRef} rotation={[0.18, -0.32, 0.12]}>
+        <mesh>
+          <torusGeometry args={[TICK_RADIUS, 0.006, 8, 144]} />
+          <meshStandardMaterial
+            color={palette.ringC}
+            metalness={0.75}
+            roughness={0.32}
+            transparent
+            opacity={palette.ringCOpacity}
+          />
+        </mesh>
+        <instancedMesh
+          ref={ticksRef}
+          args={[null, null, TICK_COUNT]}
+        >
+          <boxGeometry args={[0.075, 0.01, 0.01]} />
+          <meshStandardMaterial
+            color={palette.ticks}
+            metalness={0.8}
+            roughness={0.28}
+          />
+        </instancedMesh>
+      </group>
+
+      {/* Ordered sparse equatorial micro-node halo */}
+      <points ref={haloRef} geometry={haloGeometry}>
         <pointsMaterial
-          color={palette.nodes}
-          size={0.026}
+          color={palette.halo}
+          size={0.022}
           sizeAttenuation
           transparent
-          opacity={palette.nodesOpacity}
+          opacity={palette.haloOpacity}
           depthWrite={false}
         />
       </points>
@@ -225,7 +314,7 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
   }
 
   return (
-    <Float speed={1.35} rotationIntensity={0.18} floatIntensity={0.32}>
+    <Float speed={1.2} rotationIntensity={0.14} floatIntensity={0.26}>
       {sculpture}
     </Float>
   )
