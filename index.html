@@ -35,6 +35,15 @@
       rel="stylesheet"
     />
     <title>AFNAN — AI &amp; Software Developer</title>
+    <script>
+      try {
+        var saved = localStorage.getItem('afnan-theme')
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark'
+        document.documentElement.dataset.theme = theme
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f3ee' : '#09090b')
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

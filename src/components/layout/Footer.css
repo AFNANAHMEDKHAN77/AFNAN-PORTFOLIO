@@ -1,7 +1,10 @@
 .site-footer {
   border-top: 1px solid var(--color-border);
-  background-color: #070709;
+  background-color: var(--color-bg-footer);
   padding-block: 1.6rem;
+  transition:
+    background-color var(--duration-med) var(--ease-out),
+    border-color var(--duration-med) var(--ease-out);
 }
 
 .site-footer__inner {

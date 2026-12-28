@@ -1,10 +1,36 @@
-:root {
-  /* Core nocturnal obsidian palette */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Core nocturnal obsidian palette (default) */
   --color-bg: #09090b;
   --color-bg-elevated: #101014;
+  --color-bg-footer: #070709;
   --color-surface: rgba(18, 18, 22, 0.72);
   --color-surface-solid: #121216;
+  --color-surface-card: linear-gradient(
+    180deg,
+    rgba(20, 20, 25, 0.78) 0%,
+    rgba(13, 13, 17, 0.86) 100%
+  );
+  --color-surface-inset: rgba(9, 9, 11, 0.56);
+  --color-surface-subtle: rgba(244, 244, 245, 0.03);
   --color-surface-hover: rgba(244, 244, 245, 0.06);
+
+  /* Overlays & glass chrome */
+  --color-nav-bg: rgba(9, 9, 11, 0.8);
+  --color-mobile-nav-bg: rgba(9, 9, 11, 0.96);
+  --color-modal-backdrop: rgba(5, 5, 7, 0.84);
+  --color-modal-bg: #0e0e12;
+  --color-toast-bg: rgba(16, 16, 20, 0.92);
+  --color-pill-bg: rgba(9, 9, 11, 0.72);
+
+  /* Inputs */
+  --color-input-bg: rgba(9, 9, 11, 0.72);
+  --color-input-bg-focus: rgba(9, 9, 11, 0.92);
+  --color-input-border-hover: rgba(244, 244, 245, 0.3);
+  --color-error-border: #e08a7a;
+  --color-error-text: #f0a193;
 
   /* Accessible typography inks against #09090b */
   --color-text: #f4f4f5;
@@ -18,9 +44,33 @@
   /* Refined warm champagne accent */
   --color-accent: #d6b98c;
   --color-accent-hover: #e5cca3;
+  --color-accent-text-strong: #e5cca3;
   --color-accent-soft: rgba(214, 185, 140, 0.12);
+  --color-accent-subtle: rgba(214, 185, 140, 0.055);
   --color-accent-border: rgba(214, 185, 140, 0.34);
   --color-accent-ink: #09090b;
+
+  /* Ambient radial glows & shadows */
+  --color-ambient-warm: rgba(214, 185, 140, 0.065);
+  --color-ambient-warm-soft: rgba(214, 185, 140, 0.045);
+  --color-ambient-cool: rgba(160, 175, 200, 0.035);
+  --color-scene-glow: rgba(214, 185, 140, 0.1);
+  --color-scene-glow-mid: rgba(214, 185, 140, 0.02);
+  --color-card-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+  --color-modal-shadow: 0 32px 80px rgba(0, 0, 0, 0.68);
+  --color-btn-shadow: 0 10px 26px rgba(214, 185, 140, 0.2);
+
+  /* Media / artwork matte */
+  --color-art-bg: linear-gradient(180deg, #111116 0%, #0b0b0e 100%);
+  --color-art-photo-bg: #0a0a0e;
+  --color-art-grid: rgba(244, 244, 245, 0.03);
+  --color-art-scrim: rgba(9, 9, 11, 0.28);
+
+  /* Scrollbar & grain */
+  --color-scrollbar-track: #09090b;
+  --color-scrollbar-thumb: rgba(244, 244, 245, 0.18);
+  --color-scrollbar-thumb-hover: rgba(214, 185, 140, 0.45);
+  --grain-opacity: 0.028;
 
   /* Typography */
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -48,4 +98,72 @@
   --z-nav: 40;
   --z-overlay: 50;
   --z-toast: 60;
+}
+
+/* Warm Alabaster & Burnished Bronze Light Mode */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #f6f3ee;
+  --color-bg-elevated: #ffffff;
+  --color-bg-footer: #ede8df;
+  --color-surface: rgba(255, 255, 255, 0.78);
+  --color-surface-solid: #ffffff;
+  --color-surface-card: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(250, 247, 242, 0.94) 100%
+  );
+  --color-surface-inset: rgba(20, 20, 23, 0.035);
+  --color-surface-subtle: rgba(20, 20, 23, 0.035);
+  --color-surface-hover: rgba(20, 20, 23, 0.06);
+
+  --color-nav-bg: rgba(246, 243, 238, 0.84);
+  --color-mobile-nav-bg: rgba(246, 243, 238, 0.98);
+  --color-modal-backdrop: rgba(20, 19, 17, 0.56);
+  --color-modal-bg: #faf8f4;
+  --color-toast-bg: rgba(255, 255, 255, 0.96);
+  --color-pill-bg: rgba(255, 255, 255, 0.82);
+
+  --color-input-bg: rgba(255, 255, 255, 0.9);
+  --color-input-bg-focus: #ffffff;
+  --color-input-border-hover: rgba(20, 20, 23, 0.32);
+  --color-error-border: #b84232;
+  --color-error-text: #a23526;
+
+  /* High-contrast editorial inks against #f6f3ee */
+  --color-text: #141417;
+  --color-text-secondary: #43434c;
+  --color-text-muted: #5d5d68;
+
+  --color-border: rgba(20, 20, 23, 0.11);
+  --color-border-strong: rgba(20, 20, 23, 0.22);
+
+  /* Burnished bronze accent preserving warm-gold identity with AA contrast */
+  --color-accent: #8c6835;
+  --color-accent-hover: #705228;
+  --color-accent-text-strong: #6e4f24;
+  --color-accent-soft: rgba(140, 104, 53, 0.11);
+  --color-accent-subtle: rgba(140, 104, 53, 0.06);
+  --color-accent-border: rgba(140, 104, 53, 0.35);
+  --color-accent-ink: #ffffff;
+
+  --color-ambient-warm: rgba(140, 104, 53, 0.085);
+  --color-ambient-warm-soft: rgba(140, 104, 53, 0.055);
+  --color-ambient-cool: rgba(70, 82, 105, 0.045);
+  --color-scene-glow: rgba(140, 104, 53, 0.12);
+  --color-scene-glow-mid: rgba(140, 104, 53, 0.03);
+  --color-card-shadow: 0 18px 40px rgba(28, 24, 18, 0.09);
+  --color-modal-shadow: 0 32px 72px rgba(20, 18, 14, 0.22);
+  --color-btn-shadow: 0 10px 24px rgba(140, 104, 53, 0.24);
+
+  --color-art-bg: linear-gradient(180deg, #ede8df 0%, #e6dfd4 100%);
+  --color-art-photo-bg: #ebe6dd;
+  --color-art-grid: rgba(20, 20, 23, 0.055);
+  --color-art-scrim: rgba(20, 20, 23, 0.08);
+
+  --color-scrollbar-track: #f6f3ee;
+  --color-scrollbar-thumb: rgba(20, 20, 23, 0.22);
+  --color-scrollbar-thumb-hover: rgba(140, 104, 53, 0.55);
+  --grain-opacity: 0.018;
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { NAV_ITEMS, PROFILE } from '@/data/profile'
 import { SocialLinks } from '@/components/common/SocialLinks'
 import { useScrollPosition } from '@/hooks/useScrollPosition'
@@ -7,7 +7,13 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { gsap } from '@/utils/gsap'
 import './Navbar.css'
 
-export function Navbar({ activeSection, onNavigate, onPlaceholderClick }) {
+export function Navbar({
+  activeSection,
+  onNavigate,
+  onPlaceholderClick,
+  theme = 'dark',
+  onToggleTheme,
+}) {
   const [menuOpen, setMenuOpen] = useState(false)
   const isScrolled = useScrollPosition(20)
   const reducedMotion = useReducedMotion()
@@ -106,28 +112,52 @@ export function Navbar({ activeSection, onNavigate, onPlaceholderClick }) {
             </ul>
           </nav>
 
-          <div className="navbar__actions">
-            <SocialLinks
-              variant="icon"
-              iconSize={15}
-              onPlaceholderClick={onPlaceholderClick}
-            />
-          </div>
+          <div className="navbar__right">
+            <button
+              type="button"
+              className="navbar__theme-toggle"
+              onClick={onToggleTheme}
+              aria-label={
+                theme === 'dark'
+                  ? 'Switch to light mode'
+                  : 'Switch to dark mode'
+              }
+              title={
+                theme === 'dark'
+                  ? 'Switch to light mode'
+                  : 'Switch to dark mode'
+              }
+            >
+              {theme === 'dark' ? (
+                <Sun size={16} strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <Moon size={16} strokeWidth={1.75} aria-hidden="true" />
+              )}
+            </button>
 
-          <button
-            type="button"
-            className="navbar__menu-toggle"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            {menuOpen ? (
-              <X size={20} strokeWidth={1.75} aria-hidden="true" />
-            ) : (
-              <Menu size={20} strokeWidth={1.75} aria-hidden="true" />
-            )}
-          </button>
+            <div className="navbar__actions">
+              <SocialLinks
+                variant="icon"
+                iconSize={15}
+                onPlaceholderClick={onPlaceholderClick}
+              />
+            </div>
+
+            <button
+              type="button"
+              className="navbar__menu-toggle"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? (
+                <X size={20} strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <Menu size={20} strokeWidth={1.75} aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
       </header>
 

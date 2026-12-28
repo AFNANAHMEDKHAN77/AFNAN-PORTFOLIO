@@ -6,7 +6,7 @@
   background:
     radial-gradient(
       ellipse 56% 48% at 20% 72%,
-      rgba(214, 185, 140, 0.055),
+      var(--color-ambient-warm-soft),
       transparent 70%
     ),
     var(--color-bg);
@@ -88,11 +88,7 @@
 .contact-card {
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background: linear-gradient(
-    180deg,
-    rgba(20, 20, 25, 0.76) 0%,
-    rgba(13, 13, 17, 0.84) 100%
-  );
+  background: var(--color-surface-card);
   transition:
     border-color var(--duration-med) var(--ease-out),
     background-color var(--duration-med) var(--ease-out),
@@ -170,7 +166,7 @@
   padding: 0 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border-strong);
-  background-color: rgba(244, 244, 245, 0.03);
+  background-color: var(--color-surface-subtle);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.05em;
@@ -262,11 +258,7 @@
 .contact-form-panel {
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background: linear-gradient(
-    180deg,
-    rgba(20, 20, 25, 0.78) 0%,
-    rgba(13, 13, 17, 0.86) 100%
-  );
+  background: var(--color-surface-card);
   padding: clamp(1.45rem, 2.8vw, 2.15rem);
   display: flex;
   flex-direction: column;
@@ -300,7 +292,7 @@
   padding: 0.8rem 0.95rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border-strong);
-  background-color: rgba(9, 9, 11, 0.72);
+  background-color: var(--color-input-bg);
   font-family: var(--font-sans);
   font-size: 0.95rem;
   line-height: 1.5;
@@ -317,18 +309,18 @@
 }
 
 .contact-field__input:hover {
-  border-color: rgba(244, 244, 245, 0.3);
+  border-color: var(--color-input-border-hover);
 }
 
 .contact-field__input:focus {
   outline: none;
   border-color: var(--color-accent);
-  background-color: rgba(9, 9, 11, 0.92);
-  box-shadow: 0 0 0 3px rgba(214, 185, 140, 0.14);
+  background-color: var(--color-input-bg-focus);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
 }
 
 .contact-field__input--error {
-  border-color: #e08a7a;
+  border-color: var(--color-error-border);
 }
 
 .contact-field__textarea {
@@ -338,7 +330,7 @@
 
 .contact-field__error {
   font-size: 0.8rem;
-  color: #f0a193;
+  color: var(--color-error-text);
 }
 
 .contact-form__submit {

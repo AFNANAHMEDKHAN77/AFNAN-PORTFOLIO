@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(5, 5, 7, 0.84);
+  background-color: var(--color-modal-backdrop);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   animation: modal-fade 220ms var(--ease-out);
@@ -20,8 +20,8 @@
   overflow-y: auto;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border-strong);
-  background-color: #0e0e12;
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.68);
+  background-color: var(--color-modal-bg);
+  box-shadow: var(--color-modal-shadow);
   animation: modal-rise 280ms var(--ease-out);
 }
 
@@ -38,7 +38,7 @@
   height: 40px;
   border-radius: 50%;
   border: 1px solid var(--color-border-strong);
-  background-color: rgba(9, 9, 11, 0.86);
+  background-color: var(--color-pill-bg);
   backdrop-filter: blur(8px);
   color: var(--color-text);
   display: inline-flex;
@@ -53,7 +53,7 @@
 @media (max-width: 560px) {
   .project-modal__media {
     padding-top: 3.5rem;
-    background-color: #0e0e12;
+    background-color: var(--color-modal-bg);
   }
 
   .project-modal__close {
@@ -65,7 +65,7 @@
 .project-modal__close:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
-  background-color: rgba(20, 20, 25, 0.94);
+  background-color: var(--color-bg-elevated);
 }
 
 .project-modal__body {
@@ -112,9 +112,9 @@
   gap: 0.7rem;
   padding: 0.9rem 1rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(214, 185, 140, 0.34);
-  background-color: rgba(214, 185, 140, 0.075);
-  color: var(--color-accent-hover);
+  border: 1px solid var(--color-accent-border);
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent-text-strong);
 }
 
 .project-modal__disclosure svg {
@@ -126,7 +126,7 @@
 .project-modal__disclosure p {
   font-size: 0.875rem;
   line-height: 1.5;
-  color: var(--color-accent-hover);
+  color: var(--color-accent-text-strong);
 }
 
 .project-modal__sections {

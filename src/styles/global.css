@@ -10,30 +10,30 @@ html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: rgba(214, 185, 140, 0.28) #09090b;
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-/* Dark custom scrollbar matching obsidian + champagne theme */
+/* Custom scrollbar synced to active theme */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: var(--color-scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(244, 244, 245, 0.16);
-  border: 2px solid #09090b;
+  background-color: var(--color-scrollbar-thumb);
+  border: 2px solid var(--color-scrollbar-track);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(214, 185, 140, 0.45);
+  background-color: var(--color-scrollbar-thumb-hover);
 }
 
 /* Keyboard skip-to-content link */
@@ -45,7 +45,7 @@ html {
   padding: 0.65rem 1.05rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-accent);
-  background-color: #0e0e12;
+  background-color: var(--color-modal-bg);
   color: var(--color-text);
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -69,16 +69,19 @@ body {
   background-image:
     radial-gradient(
       ellipse 70% 55% at 76% 44%,
-      rgba(214, 185, 140, 0.065),
+      var(--color-ambient-warm),
       transparent 65%
     ),
     radial-gradient(
       ellipse 60% 50% at 15% 15%,
-      rgba(160, 175, 200, 0.035),
+      var(--color-ambient-cool),
       transparent 60%
     );
   color: var(--color-text);
   overflow-x: clip;
+  transition:
+    background-color var(--duration-med) var(--ease-out),
+    color var(--duration-med) var(--ease-out);
 }
 
 /* Subtle tactile film grain overlay */
@@ -88,7 +91,7 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: var(--z-grain);
-  opacity: 0.028;
+  opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 180px 180px;

@@ -27,7 +27,7 @@ function HeroScenePlaceholder() {
   )
 }
 
-export function Hero({ onNavigate, onPlaceholderClick }) {
+export function Hero({ onNavigate, onPlaceholderClick, theme = 'dark' }) {
   const heroRef = useRef(null)
   const reducedMotion = useReducedMotion()
 
@@ -178,7 +178,7 @@ export function Hero({ onNavigate, onPlaceholderClick }) {
 
           <div className="hero__visual" data-hero="visual">
             <Suspense fallback={<HeroScenePlaceholder />}>
-              <HeroScene />
+              <HeroScene theme={theme} />
             </Suspense>
           </div>
         </div>

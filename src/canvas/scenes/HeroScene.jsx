@@ -17,9 +17,10 @@ function SceneFallback() {
   )
 }
 
-export function HeroScene() {
+export function HeroScene({ theme = 'dark' }) {
   const reducedMotion = useReducedMotion()
   const [contextLost, setContextLost] = useState(false)
+  const isLight = theme === 'light'
 
   return (
     <div
@@ -58,21 +59,21 @@ export function HeroScene() {
               )
             }}
           >
-            <ambientLight intensity={0.28} />
+            <ambientLight intensity={isLight ? 0.55 : 0.28} />
             <directionalLight
               position={[5, 6, 5]}
-              intensity={1.7}
-              color="#f2e2c7"
+              intensity={isLight ? 1.85 : 1.7}
+              color={isLight ? '#fff7eb' : '#f2e2c7'}
             />
             <directionalLight
               position={[-5, -3, -4]}
-              intensity={0.75}
-              color="#b4c2d8"
+              intensity={isLight ? 0.95 : 0.75}
+              color={isLight ? '#d8e0eb' : '#b4c2d8'}
             />
             <pointLight
               position={[0, 2.5, 3]}
-              intensity={0.5}
-              color="#d6b98c"
+              intensity={isLight ? 0.6 : 0.5}
+              color={isLight ? '#c8a36c' : '#d6b98c'}
             />
 
             <Environment resolution={128} frames={1}>
@@ -102,7 +103,7 @@ export function HeroScene() {
             </Environment>
 
             <Suspense fallback={null}>
-              <KineticCore reducedMotion={reducedMotion} />
+              <KineticCore reducedMotion={reducedMotion} theme={theme} />
             </Suspense>
 
             <OrbitControls

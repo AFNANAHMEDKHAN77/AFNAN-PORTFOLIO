@@ -7,8 +7,10 @@ import { Skills } from '@/components/sections/Skills'
 import { Projects } from '@/components/sections/Projects'
 import { Contact } from '@/components/sections/Contact'
 import { StatusToast } from '@/components/common/StatusToast'
+import { useTheme } from '@/hooks/useTheme'
 
 function App() {
+  const { theme, toggleTheme } = useTheme()
   const [activeSection, setActiveSection] = useState('home')
   const [toastMessage, setToastMessage] = useState('')
   const timerRef = useRef(null)
@@ -94,10 +96,16 @@ function App() {
         activeSection={activeSection}
         onNavigate={handleNavigate}
         onPlaceholderClick={showToast}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       <main id="main-content" tabIndex={-1}>
-        <Hero onNavigate={handleNavigate} onPlaceholderClick={showToast} />
+        <Hero
+          onNavigate={handleNavigate}
+          onPlaceholderClick={showToast}
+          theme={theme}
+        />
         <About />
         <Skills />
         <Projects />

@@ -6,7 +6,7 @@
   background:
     radial-gradient(
       ellipse 52% 45% at 14% 26%,
-      rgba(214, 185, 140, 0.04),
+      var(--color-ambient-warm-soft),
       transparent 70%
     ),
     var(--color-bg);
@@ -95,11 +95,7 @@
   padding: clamp(1.35rem, 2.2vw, 1.85rem);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background: linear-gradient(
-    180deg,
-    rgba(20, 20, 25, 0.74) 0%,
-    rgba(13, 13, 17, 0.82) 100%
-  );
+  background: var(--color-surface-card);
   min-width: 0;
   transition:
     border-color var(--duration-med) var(--ease-out),
@@ -175,7 +171,7 @@
   padding: 0.85rem 1rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
-  background-color: rgba(9, 9, 11, 0.55);
+  background-color: var(--color-surface-inset);
   min-width: 0;
   transition:
     border-color var(--duration-fast) var(--ease-out),
@@ -185,7 +181,7 @@
 
 .skill-tile:hover {
   border-color: var(--color-accent-border);
-  background-color: rgba(214, 185, 140, 0.055);
+  background-color: var(--color-accent-subtle);
   transform: translateY(-1px);
 }
 
@@ -194,7 +190,7 @@
   height: 38px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
-  background-color: rgba(244, 244, 245, 0.03);
+  background-color: var(--color-surface-subtle);
   color: var(--color-text-secondary);
   display: inline-flex;
   align-items: center;

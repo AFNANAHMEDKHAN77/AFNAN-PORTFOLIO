@@ -6,7 +6,7 @@
   background:
     radial-gradient(
       ellipse 55% 45% at 88% 18%,
-      rgba(214, 185, 140, 0.045),
+      var(--color-ambient-warm-soft),
       transparent 70%
     ),
     var(--color-bg);
@@ -117,11 +117,7 @@
 .about__education-card {
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background: linear-gradient(
-    180deg,
-    rgba(20, 20, 25, 0.78) 0%,
-    rgba(13, 13, 17, 0.82) 100%
-  );
+  background: var(--color-surface-card);
   transition:
     border-color var(--duration-med) var(--ease-out),
     background-color var(--duration-med) var(--ease-out);
@@ -310,7 +306,7 @@
   padding: 1.4rem 1.45rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background: rgba(16, 16, 20, 0.55);
+  background: var(--color-surface-card);
   transition:
     border-color var(--duration-med) var(--ease-out),
     background-color var(--duration-med) var(--ease-out),
@@ -319,7 +315,7 @@
 
 .about__focus-item:hover {
   border-color: var(--color-accent-border);
-  background: rgba(214, 185, 140, 0.045);
+  background: var(--color-accent-subtle);
   transform: translateY(-2px);
 }
 

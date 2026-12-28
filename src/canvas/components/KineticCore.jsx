@@ -21,7 +21,41 @@ function createFibonacciSpherePositions(count, radius) {
   return positions
 }
 
-export function KineticCore({ reducedMotion = false }) {
+export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
+  const isLight = theme === 'light'
+  const palette = useMemo(
+    () =>
+      isLight
+        ? {
+            core: '#35343c',
+            coreOpacity: 0.72,
+            inner: '#c19552',
+            innerEmissive: '#6e4e21',
+            innerEmissiveIntensity: 0.22,
+            cage: '#8c6835',
+            cageOpacity: 0.36,
+            ringA: '#8c6835',
+            ringB: '#5c606d',
+            ringBOpacity: 0.72,
+            nodes: '#7a5a2c',
+            nodesOpacity: 0.62,
+          }
+        : {
+            core: '#17171f',
+            coreOpacity: 0.68,
+            inner: '#e0c392',
+            innerEmissive: '#4a3720',
+            innerEmissiveIntensity: 0.42,
+            cage: '#d6b98c',
+            cageOpacity: 0.22,
+            ringA: '#d6b98c',
+            ringB: '#8f94a0',
+            ringBOpacity: 0.68,
+            nodes: '#e4cfa9',
+            nodesOpacity: 0.55,
+          },
+    [isLight],
+  )
   const assemblyRef = useRef(null)
   const coreRef = useRef(null)
   const innerRef = useRef(null)
@@ -96,21 +130,21 @@ export function KineticCore({ reducedMotion = false }) {
 
   const sculpture = (
     <group ref={assemblyRef} scale={responsiveScale}>
-      {/* Faceted smoked-obsidian outer core */}
+      {/* Faceted smoked sculptural outer core */}
       <mesh ref={coreRef} renderOrder={2}>
         <icosahedronGeometry args={[1.05, 1]} />
         <meshPhysicalMaterial
-          color="#17171f"
-          metalness={0.78}
-          roughness={0.22}
+          color={palette.core}
+          metalness={isLight ? 0.62 : 0.78}
+          roughness={isLight ? 0.3 : 0.22}
           transparent
-          opacity={0.68}
+          opacity={palette.coreOpacity}
           depthWrite={false}
           flatShading
         />
       </mesh>
 
-      {/* Brushed champagne inner octahedron visible through the smoked facets */}
+      {/* Brushed champagne/bronze inner octahedron visible through facets */}
       <mesh
         ref={innerRef}
         scale={0.54}
@@ -119,11 +153,11 @@ export function KineticCore({ reducedMotion = false }) {
       >
         <octahedronGeometry args={[1, 0]} />
         <meshStandardMaterial
-          color="#e0c392"
-          metalness={0.92}
-          roughness={0.18}
-          emissive="#4a3720"
-          emissiveIntensity={0.42}
+          color={palette.inner}
+          metalness={0.9}
+          roughness={0.2}
+          emissive={palette.innerEmissive}
+          emissiveIntensity={palette.innerEmissiveIntensity}
         />
       </mesh>
 
@@ -131,43 +165,43 @@ export function KineticCore({ reducedMotion = false }) {
       <mesh ref={cageRef}>
         <icosahedronGeometry args={[1.38, 1]} />
         <meshBasicMaterial
-          color="#d6b98c"
+          color={palette.cage}
           wireframe
           transparent
-          opacity={0.22}
+          opacity={palette.cageOpacity}
         />
       </mesh>
 
-      {/* Primary brushed champagne orbital ring */}
+      {/* Primary brushed orbital ring */}
       <mesh ref={ringARef} rotation={[1.18, 0.25, 0]}>
         <torusGeometry args={[1.68, 0.012, 16, 128]} />
         <meshStandardMaterial
-          color="#d6b98c"
-          metalness={0.95}
+          color={palette.ringA}
+          metalness={0.92}
           roughness={0.24}
         />
       </mesh>
 
-      {/* Secondary titanium orbital ring */}
+      {/* Secondary titanium/graphite orbital ring */}
       <mesh ref={ringBRef} rotation={[0.52, 0.9, 0.65]}>
         <torusGeometry args={[1.9, 0.008, 16, 128]} />
         <meshStandardMaterial
-          color="#8f94a0"
-          metalness={0.88}
+          color={palette.ringB}
+          metalness={0.85}
           roughness={0.34}
           transparent
-          opacity={0.68}
+          opacity={palette.ringBOpacity}
         />
       </mesh>
 
       {/* Sparse ordered Fibonacci point halo */}
       <points ref={nodesRef} geometry={nodeGeometry}>
         <pointsMaterial
-          color="#e4cfa9"
+          color={palette.nodes}
           size={0.026}
           sizeAttenuation
           transparent
-          opacity={0.55}
+          opacity={palette.nodesOpacity}
           depthWrite={false}
         />
       </points>

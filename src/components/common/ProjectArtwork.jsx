@@ -141,13 +141,13 @@ function ArtworkMotif({ projectId }) {
                     rx="5"
                     fill={
                       active
-                        ? 'rgba(214, 185, 140, 0.14)'
-                        : 'rgba(244, 244, 245, 0.025)'
+                        ? 'var(--color-accent-soft)'
+                        : 'var(--color-surface-subtle)'
                     }
                     stroke={
                       active
-                        ? 'rgba(214, 185, 140, 0.65)'
-                        : 'rgba(244, 244, 245, 0.14)'
+                        ? 'var(--color-accent)'
+                        : 'var(--color-border-strong)'
                     }
                   />
                 )

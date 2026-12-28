@@ -23,8 +23,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(214, 185, 140, 0.1) 0%,
-    rgba(214, 185, 140, 0.02) 48%,
+    var(--color-scene-glow) 0%,
+    var(--color-scene-glow-mid) 48%,
     transparent 74%
   );
   pointer-events: none;
@@ -47,7 +47,7 @@
   padding: 0.32rem 0.65rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
-  background: rgba(9, 9, 11, 0.68);
+  background: var(--color-pill-bg);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   font-family: var(--font-mono);
@@ -91,7 +91,7 @@
   height: 72px;
   transform: rotate(45deg);
   border: 1px solid var(--color-accent);
-  background: linear-gradient(135deg, #1b1b22, #0d0d11);
+  background: var(--color-surface-card);
 }
 
 @media (min-width: 700px) and (max-width: 1023px) {

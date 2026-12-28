@@ -133,9 +133,7 @@
 .btn--primary:hover {
   background-color: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
-  box-shadow:
-    0 10px 26px rgba(214, 185, 140, 0.2),
-    0 4px 12px rgba(0, 0, 0, 0.32);
+  box-shadow: var(--color-btn-shadow);
 }
 
 .btn--primary .btn__icon {
@@ -147,16 +145,16 @@
 }
 
 .btn--secondary {
-  background-color: rgba(244, 244, 245, 0.025);
+  background-color: var(--color-surface-subtle);
   color: var(--color-text);
   border: 1px solid var(--color-border-strong);
 }
 
 .btn--secondary:hover {
-  background-color: rgba(214, 185, 140, 0.08);
+  background-color: var(--color-accent-soft);
   border-color: var(--color-accent-border);
-  color: var(--color-accent-hover);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+  color: var(--color-accent-text-strong);
+  box-shadow: var(--color-card-shadow);
 }
 
 .btn--secondary svg {
