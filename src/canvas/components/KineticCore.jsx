@@ -3,32 +3,77 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
 import * as THREE from 'three'
 
-function createOrbitHaloPositions(count, radius) {
-  const positions = new Float32Array(count * 3)
-  const goldenAngle = Math.PI * (3 - Math.sqrt(5))
-
-  for (let i = 0; i < count; i += 1) {
-    const y = (1 - (i / (count - 1)) * 2) * 0.72
-    const ringRadius = Math.sqrt(Math.max(0.08, 1 - y * y * 0.85))
-    const theta = goldenAngle * i
-    const r = radius + Math.sin(i * 9.73) * 0.12
-
-    positions[i * 3] = Math.cos(theta) * ringRadius * r
-    positions[i * 3 + 1] = y * r * 0.65
-    positions[i * 3 + 2] = Math.sin(theta) * ringRadius * r
-  }
-
-  return positions
-}
-
 const TICK_COUNT = 24
 const TICK_RADIUS = 1.98
 const CARDINAL_ANGLES = [0, Math.PI / 2, Math.PI, (Math.PI * 3) / 2]
-const SATELLITE_ANGLES = [0.4, 2.5, 4.6]
+const CUBE_HALF = 0.66
+
+// 8 vertices of the structural lattice cube
+const CUBE_VERTICES = [
+  [-CUBE_HALF, -CUBE_HALF, -CUBE_HALF],
+  [CUBE_HALF, -CUBE_HALF, -CUBE_HALF],
+  [CUBE_HALF, CUBE_HALF, -CUBE_HALF],
+  [-CUBE_HALF, CUBE_HALF, -CUBE_HALF],
+  [-CUBE_HALF, -CUBE_HALF, CUBE_HALF],
+  [CUBE_HALF, -CUBE_HALF, CUBE_HALF],
+  [CUBE_HALF, CUBE_HALF, CUBE_HALF],
+  [-CUBE_HALF, CUBE_HALF, CUBE_HALF],
+]
+
+// 12 outer cube edges + 8 radial spokes to center core (single LineSegments draw call)
+function createLatticeLineGeometry() {
+  const edgePairs = [
+    [0, 1], [1, 2], [2, 3], [3, 0],
+    [4, 5], [5, 6], [6, 7], [7, 4],
+    [0, 4], [1, 5], [2, 6], [3, 7],
+  ]
+
+  const positions = []
+
+  edgePairs.forEach(([a, b]) => {
+    positions.push(...CUBE_VERTICES[a], ...CUBE_VERTICES[b])
+  })
+
+  // Radial neural spokes linking each outer node to center (0, 0, 0)
+  CUBE_VERTICES.forEach((vertex) => {
+    positions.push(0, 0, 0, ...vertex)
+  })
+
+  // Diagonal cross-bracing on opposite planes for architectural precision
+  const crossPairs = [
+    [0, 2], [4, 6], [1, 7], [3, 5],
+  ]
+  crossPairs.forEach(([a, b]) => {
+    positions.push(...CUBE_VERTICES[a], ...CUBE_VERTICES[b])
+  })
+
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute(
+    'position',
+    new THREE.Float32BufferAttribute(positions, 3),
+  )
+  return geometry
+}
+
+function createOrbitHaloPositions(count, radius) {
+  const positions = new Float32Array(count * 3)
+  for (let i = 0; i < count; i += 1) {
+    const angle = (i / count) * Math.PI * 2
+    const layer = i % 3
+    const r = radius + (layer - 1) * 0.14
+    const y = Math.sin(angle * 3 + layer * 1.1) * 0.24
+    positions[i * 3] = Math.cos(angle) * r
+    positions[i * 3 + 1] = y
+    positions[i * 3 + 2] = Math.sin(angle) * r
+  }
+  return positions
+}
 
 export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
   const assemblyRef = useRef(null)
-  const knotGroupRef = useRef(null)
+  const coreGroupRef = useRef(null)
+  const innerDiamondRef = useRef(null)
+  const outerShellRef = useRef(null)
   const ringARef = useRef(null)
   const ringBRef = useRef(null)
   const ringCRef = useRef(null)
@@ -43,36 +88,36 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
     () =>
       isLight
         ? {
-            knot: '#b8945d',
-            knotMetalness: 0.72,
-            knotRoughness: 0.24,
-            knotEmissive: '#4f3818',
-            knotEmissiveIntensity: 0.1,
-            knotWire: '#5e421c',
-            knotWireOpacity: 0.22,
-            innerCore: '#3c3935',
-            ringA: '#7d5a2b',
-            ringB: '#4f4c48',
+            diamond: '#a77e43',
+            diamondEmissive: '#593d18',
+            diamondEmissiveIntensity: 0.12,
+            shellEdge: '#5a544c',
+            shellEdgeOpacity: 0.5,
+            latticeLine: '#7a592b',
+            latticeLineOpacity: 0.55,
+            vertexNode: '#35322e',
+            ringA: '#8c6835',
+            ringB: '#524e49',
             ringBOpacity: 0.78,
-            ringC: '#8f6c3c',
-            ringCOpacity: 0.48,
-            ticks: '#5c4320',
-            beadA: '#6c4d22',
-            beadB: '#b8945d',
-            halo: '#7e5c2c',
-            haloOpacity: 0.48,
+            ringC: '#8c6835',
+            ringCOpacity: 0.45,
+            ticks: '#5a411f',
+            beadA: '#6f5025',
+            beadB: '#a77e43',
+            halo: '#7a592b',
+            haloOpacity: 0.5,
           }
         : {
-            knot: '#1e1f28',
-            knotMetalness: 0.94,
-            knotRoughness: 0.16,
-            knotEmissive: '#2c2214',
-            knotEmissiveIntensity: 0.25,
-            knotWire: '#d6b98c',
-            knotWireOpacity: 0.28,
-            innerCore: '#e2c493',
+            diamond: '#e0c290',
+            diamondEmissive: '#4d3719',
+            diamondEmissiveIntensity: 0.35,
+            shellEdge: '#9da4b2',
+            shellEdgeOpacity: 0.42,
+            latticeLine: '#d6b98c',
+            latticeLineOpacity: 0.58,
+            vertexNode: '#23242e',
             ringA: '#d6b98c',
-            ringB: '#a2a8b4',
+            ringB: '#9fa6b4',
             ringBOpacity: 0.72,
             ringC: '#d6b98c',
             ringCOpacity: 0.36,
@@ -80,7 +125,7 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
             beadA: '#e8cfa4',
             beadB: '#d6b98c',
             halo: '#e5cca3',
-            haloOpacity: 0.5,
+            haloOpacity: 0.52,
           },
     [isLight],
   )
@@ -91,14 +136,23 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
     return THREE.MathUtils.clamp(limitingAxis / 5.2, 0.52, 1.0)
   }, [viewport.width, viewport.height])
 
+  const latticeGeometry = useMemo(() => createLatticeLineGeometry(), [])
+
+  const outerEdgesGeometry = useMemo(() => {
+    const octa = new THREE.OctahedronGeometry(1.16, 0)
+    const edges = new THREE.EdgesGeometry(octa)
+    octa.dispose()
+    return edges
+  }, [])
+
   const haloGeometry = useMemo(() => {
     const geometry = new THREE.BufferGeometry()
-    const positions = createOrbitHaloPositions(140, 2.08)
+    const positions = createOrbitHaloPositions(96, 2.06)
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
     return geometry
   }, [])
 
-  // Position 24 precision horology ticks once via InstancedMesh (single draw call)
+  // Position 24 precision horology ticks via single InstancedMesh
   useEffect(() => {
     if (!ticksRef.current) return
     const dummy = new THREE.Object3D()
@@ -124,9 +178,11 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
 
   useEffect(() => {
     return () => {
+      latticeGeometry.dispose()
+      outerEdgesGeometry.dispose()
       haloGeometry.dispose()
     }
-  }, [haloGeometry])
+  }, [latticeGeometry, outerEdgesGeometry, haloGeometry])
 
   useFrame((state, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05)
@@ -149,27 +205,34 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
 
     if (reducedMotion) return
 
-    // Decay any click-triggered spin impulse smoothly back to ambient drift
     impulseRef.current = THREE.MathUtils.lerp(impulseRef.current, 0, delta * 1.8)
     const boost = 1 + impulseRef.current
 
-    if (knotGroupRef.current) {
-      knotGroupRef.current.rotation.y += delta * 0.22 * boost
-      knotGroupRef.current.rotation.x += delta * 0.08 * boost
+    if (coreGroupRef.current) {
+      coreGroupRef.current.rotation.y += delta * 0.18 * boost
+      coreGroupRef.current.rotation.x += delta * 0.07 * boost
+    }
+    if (innerDiamondRef.current) {
+      innerDiamondRef.current.rotation.y -= delta * 0.36 * boost
+      innerDiamondRef.current.rotation.z += delta * 0.14 * boost
+    }
+    if (outerShellRef.current) {
+      outerShellRef.current.rotation.y -= delta * 0.12 * boost
+      outerShellRef.current.rotation.z -= delta * 0.06 * boost
     }
     if (ringARef.current) {
       ringARef.current.rotation.z += delta * 0.16 * boost
       ringARef.current.rotation.x =
-        1.12 + Math.sin(state.clock.elapsedTime * 0.35) * 0.08
+        1.14 + Math.sin(state.clock.elapsedTime * 0.35) * 0.07
     }
     if (ringBRef.current) {
       ringBRef.current.rotation.y -= delta * 0.2 * boost
     }
     if (ringCRef.current) {
-      ringCRef.current.rotation.z -= delta * 0.07 * boost
+      ringCRef.current.rotation.z -= delta * 0.06 * boost
     }
     if (haloRef.current) {
-      haloRef.current.rotation.y += delta * 0.055 * boost
+      haloRef.current.rotation.y += delta * 0.05 * boost
     }
   })
 
@@ -181,51 +244,59 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
 
   const sculpture = (
     <group ref={assemblyRef} scale={responsiveScale} onClick={handleClick}>
-      {/* Central sculpted satin Torus Knot + fine geodesic wireframe overlay */}
-      <group ref={knotGroupRef}>
-        <mesh>
-          <torusKnotGeometry args={[0.68, 0.155, 160, 24, 2, 3]} />
-          <meshPhysicalMaterial
-            color={palette.knot}
-            metalness={palette.knotMetalness}
-            roughness={palette.knotRoughness}
-            emissive={palette.knotEmissive}
-            emissiveIntensity={palette.knotEmissiveIntensity}
-            clearcoat={0.55}
-            clearcoatRoughness={0.22}
-          />
-        </mesh>
-
-        {/* Precision architectural wireframe ribbon tracing the knot */}
-        <mesh scale={1.06}>
-          <torusKnotGeometry args={[0.68, 0.162, 110, 12, 2, 3]} />
-          <meshBasicMaterial
-            color={palette.knotWire}
-            wireframe
+      {/* Central architectural neural-lattice cube + floating octahedron core */}
+      <group ref={coreGroupRef}>
+        {/* Single draw-call truss edges & radial neural spokes */}
+        <lineSegments geometry={latticeGeometry}>
+          <lineBasicMaterial
+            color={palette.latticeLine}
             transparent
-            opacity={palette.knotWireOpacity}
+            opacity={palette.latticeLineOpacity}
           />
-        </mesh>
+        </lineSegments>
 
-        {/* Tiny precision anchor gem at exact geometric center */}
-        <mesh scale={0.19}>
+        {/* 8 crisp chamfered vertex nodes */}
+        {CUBE_VERTICES.map((pos, idx) => (
+          <mesh key={idx} position={pos}>
+            <boxGeometry args={[0.14, 0.14, 0.14]} />
+            <meshStandardMaterial
+              color={palette.vertexNode}
+              metalness={0.86}
+              roughness={0.22}
+            />
+          </mesh>
+        ))}
+
+        {/* Inner counter-rotating precision diamond core */}
+        <mesh ref={innerDiamondRef} scale={0.34}>
           <octahedronGeometry args={[1, 0]} />
           <meshStandardMaterial
-            color={palette.innerCore}
-            metalness={0.9}
-            roughness={0.18}
+            color={palette.diamond}
+            metalness={0.88}
+            roughness={0.2}
+            emissive={palette.diamondEmissive}
+            emissiveIntensity={palette.diamondEmissiveIntensity}
           />
         </mesh>
       </group>
 
-      {/* Ring A: Primary chamfered armillary band with 4 cardinal beads */}
-      <group ref={ringARef} rotation={[1.12, 0.24, 0]}>
+      {/* Crisp geometric octahedron edge-cage counter-rotating outside the cube */}
+      <lineSegments ref={outerShellRef} geometry={outerEdgesGeometry}>
+        <lineBasicMaterial
+          color={palette.shellEdge}
+          transparent
+          opacity={palette.shellEdgeOpacity}
+        />
+      </lineSegments>
+
+      {/* Ring A: Primary chamfered armillary band with 4 cardinal anchor beads */}
+      <group ref={ringARef} rotation={[1.14, 0.24, 0]}>
         <mesh>
-          <torusGeometry args={[1.48, 0.02, 16, 128]} />
+          <torusGeometry args={[1.48, 0.018, 16, 128]} />
           <meshStandardMaterial
             color={palette.ringA}
-            metalness={0.86}
-            roughness={0.26}
+            metalness={0.88}
+            roughness={0.24}
           />
         </mesh>
         {CARDINAL_ANGLES.map((angle) => (
@@ -233,7 +304,7 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
             key={angle}
             position={[Math.cos(angle) * 1.48, Math.sin(angle) * 1.48, 0]}
           >
-            <sphereGeometry args={[0.048, 16, 16]} />
+            <boxGeometry args={[0.085, 0.085, 0.085]} />
             <meshStandardMaterial
               color={palette.beadA}
               metalness={0.9}
@@ -243,10 +314,10 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
         ))}
       </group>
 
-      {/* Ring B: Secondary tilted gimbal ring with 3 orbiting satellite nodes */}
+      {/* Ring B: Secondary tilted gimbal ring with 4 crisp diamond satellites */}
       <group ref={ringBRef} rotation={[0.45, 0.85, 0.55]}>
         <mesh>
-          <torusGeometry args={[1.76, 0.011, 12, 128]} />
+          <torusGeometry args={[1.76, 0.01, 12, 128]} />
           <meshStandardMaterial
             color={palette.ringB}
             metalness={0.78}
@@ -255,12 +326,12 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
             opacity={palette.ringBOpacity}
           />
         </mesh>
-        {SATELLITE_ANGLES.map((angle) => (
+        {CARDINAL_ANGLES.map((angle) => (
           <mesh
             key={angle}
             position={[Math.cos(angle) * 1.76, Math.sin(angle) * 1.76, 0]}
           >
-            <octahedronGeometry args={[0.044, 0]} />
+            <octahedronGeometry args={[0.045, 0]} />
             <meshStandardMaterial
               color={palette.beadB}
               metalness={0.88}
@@ -271,7 +342,7 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
       </group>
 
       {/* Ring C: Outer graduated meridian dial with 24 instanced tick marks */}
-      <group ref={ringCRef} rotation={[0.18, -0.32, 0.12]}>
+      <group ref={ringCRef} rotation={[0.16, -0.28, 0.1]}>
         <mesh>
           <torusGeometry args={[TICK_RADIUS, 0.006, 8, 144]} />
           <meshStandardMaterial
@@ -282,10 +353,7 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
             opacity={palette.ringCOpacity}
           />
         </mesh>
-        <instancedMesh
-          ref={ticksRef}
-          args={[null, null, TICK_COUNT]}
-        >
+        <instancedMesh ref={ticksRef} args={[null, null, TICK_COUNT]}>
           <boxGeometry args={[0.075, 0.01, 0.01]} />
           <meshStandardMaterial
             color={palette.ticks}
@@ -295,11 +363,11 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
         </instancedMesh>
       </group>
 
-      {/* Ordered sparse equatorial micro-node halo */}
+      {/* Ordered equatorial micro-node ring */}
       <points ref={haloRef} geometry={haloGeometry}>
         <pointsMaterial
           color={palette.halo}
-          size={0.022}
+          size={0.024}
           sizeAttenuation
           transparent
           opacity={palette.haloOpacity}
