@@ -148,7 +148,7 @@
 }
 
 .contact-card__email:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-accent-text-strong);
 }
 
 .contact-card__email-actions {
@@ -181,13 +181,13 @@
 .contact-chip:hover {
   border-color: var(--color-accent-border);
   background-color: var(--color-accent-soft);
-  color: var(--color-accent-hover);
+  color: var(--color-accent-text-strong);
 }
 
 .contact-chip--copied {
   border-color: var(--color-accent);
   background-color: var(--color-accent-soft);
-  color: var(--color-accent-hover);
+  color: var(--color-accent-text-strong);
 }
 
 .contact__socials {

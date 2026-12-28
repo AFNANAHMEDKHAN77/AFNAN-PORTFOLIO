@@ -81,7 +81,7 @@
 }
 
 .site-footer__top:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-accent-text-strong);
 }
 
 .site-footer__top:hover .site-footer__top-icon {

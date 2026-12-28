@@ -56,10 +56,10 @@
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(3.1rem, 8vw, 6.75rem);
+  font-size: clamp(3.05rem, 7.8vw, 6.75rem);
   font-weight: 700;
-  line-height: 0.93;
-  letter-spacing: -0.04em;
+  line-height: 0.94;
+  letter-spacing: -0.042em;
   color: var(--color-text);
   margin-bottom: clamp(1.25rem, 2.8svh, 1.85rem);
 }
@@ -80,11 +80,12 @@
 }
 
 .hero__intro {
-  max-width: 48ch;
-  font-size: clamp(1rem, 1.25vw, 1.125rem);
-  line-height: 1.68;
+  max-width: 50ch;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.72;
   color: var(--color-text-secondary);
   margin-bottom: clamp(1.75rem, 3.2svh, 2.35rem);
+  text-wrap: pretty;
 }
 
 .hero__actions {
@@ -127,7 +128,7 @@
   background-color: var(--color-accent);
   color: var(--color-accent-ink);
   border: 1px solid var(--color-accent);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--color-btn-rest-shadow);
 }
 
 .btn--primary:hover {

@@ -59,6 +59,7 @@
   --color-card-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
   --color-modal-shadow: 0 32px 80px rgba(0, 0, 0, 0.68);
   --color-btn-shadow: 0 10px 26px rgba(214, 185, 140, 0.2);
+  --color-btn-rest-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
 
   /* Media / artwork matte */
   --color-art-bg: linear-gradient(180deg, #111116 0%, #0b0b0e 100%);
@@ -132,38 +133,39 @@
   --color-error-text: #a23526;
 
   /* High-contrast editorial inks against #f6f3ee */
-  --color-text: #141417;
-  --color-text-secondary: #43434c;
-  --color-text-muted: #5d5d68;
+  --color-text: #161513;
+  --color-text-secondary: #464440;
+  --color-text-muted: #615e57;
 
-  --color-border: rgba(20, 20, 23, 0.11);
-  --color-border-strong: rgba(20, 20, 23, 0.22);
+  --color-border: rgba(22, 21, 19, 0.1);
+  --color-border-strong: rgba(22, 21, 19, 0.21);
 
   /* Burnished bronze accent preserving warm-gold identity with AA contrast */
   --color-accent: #8c6835;
   --color-accent-hover: #705228;
-  --color-accent-text-strong: #6e4f24;
-  --color-accent-soft: rgba(140, 104, 53, 0.11);
-  --color-accent-subtle: rgba(140, 104, 53, 0.06);
-  --color-accent-border: rgba(140, 104, 53, 0.35);
-  --color-accent-ink: #ffffff;
+  --color-accent-text-strong: #6a4c22;
+  --color-accent-soft: rgba(140, 104, 53, 0.1);
+  --color-accent-subtle: rgba(140, 104, 53, 0.055);
+  --color-accent-border: rgba(140, 104, 53, 0.34);
+  --color-accent-ink: #fdfbf7;
 
-  --color-ambient-warm: rgba(140, 104, 53, 0.085);
-  --color-ambient-warm-soft: rgba(140, 104, 53, 0.055);
-  --color-ambient-cool: rgba(70, 82, 105, 0.045);
-  --color-scene-glow: rgba(140, 104, 53, 0.12);
-  --color-scene-glow-mid: rgba(140, 104, 53, 0.03);
-  --color-card-shadow: 0 18px 40px rgba(28, 24, 18, 0.09);
-  --color-modal-shadow: 0 32px 72px rgba(20, 18, 14, 0.22);
-  --color-btn-shadow: 0 10px 24px rgba(140, 104, 53, 0.24);
+  --color-ambient-warm: rgba(191, 157, 105, 0.12);
+  --color-ambient-warm-soft: rgba(182, 147, 94, 0.065);
+  --color-ambient-cool: rgba(142, 134, 120, 0.07);
+  --color-scene-glow: rgba(198, 162, 108, 0.18);
+  --color-scene-glow-mid: rgba(198, 162, 108, 0.05);
+  --color-card-shadow: 0 16px 36px rgba(34, 29, 21, 0.085);
+  --color-modal-shadow: 0 32px 72px rgba(20, 18, 14, 0.2);
+  --color-btn-shadow: 0 12px 28px rgba(140, 104, 53, 0.24), 0 4px 10px rgba(22, 21, 19, 0.08);
+  --color-btn-rest-shadow: 0 4px 12px rgba(34, 29, 21, 0.1);
 
-  --color-art-bg: linear-gradient(180deg, #ede8df 0%, #e6dfd4 100%);
+  --color-art-bg: linear-gradient(180deg, #ede8df 0%, #e5ded2 100%);
   --color-art-photo-bg: #ebe6dd;
-  --color-art-grid: rgba(20, 20, 23, 0.055);
-  --color-art-scrim: rgba(20, 20, 23, 0.08);
+  --color-art-grid: rgba(22, 21, 19, 0.048);
+  --color-art-scrim: rgba(22, 21, 19, 0.06);
 
   --color-scrollbar-track: #f6f3ee;
-  --color-scrollbar-thumb: rgba(20, 20, 23, 0.22);
-  --color-scrollbar-thumb-hover: rgba(140, 104, 53, 0.55);
-  --grain-opacity: 0.018;
+  --color-scrollbar-thumb: rgba(22, 21, 19, 0.2);
+  --color-scrollbar-thumb-hover: rgba(140, 104, 53, 0.5);
+  --grain-opacity: 0.016;
 }

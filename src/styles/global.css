@@ -84,7 +84,24 @@ body {
     color var(--duration-med) var(--ease-out);
 }
 
-/* Subtle tactile film grain overlay */
+[data-theme='light'] body {
+  background-image:
+    radial-gradient(
+      ellipse 68% 54% at 75% 42%,
+      var(--color-ambient-warm),
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 62% 52% at 14% 12%,
+      rgba(255, 255, 255, 0.62),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 60% 48% at 22% 88%,
+      var(--color-ambient-cool),
+      transparent 64%
+    );
+}
 body::after {
   content: '';
   position: fixed;
@@ -101,6 +118,11 @@ body::after {
   min-height: 100svh;
   position: relative;
   z-index: var(--z-content);
+}
+
+h1,
+h2 {
+  text-wrap: balance;
 }
 
 h1,

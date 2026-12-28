@@ -43,7 +43,7 @@
 }
 
 .social-links--labeled .social-link:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-accent-text-strong);
 }
 
 .social-link {

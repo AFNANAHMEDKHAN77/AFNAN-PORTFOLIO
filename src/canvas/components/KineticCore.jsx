@@ -27,28 +27,40 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
     () =>
       isLight
         ? {
-            core: '#35343c',
-            coreOpacity: 0.72,
-            inner: '#c19552',
-            innerEmissive: '#6e4e21',
-            innerEmissiveIntensity: 0.22,
-            cage: '#8c6835',
-            cageOpacity: 0.36,
-            ringA: '#8c6835',
-            ringB: '#5c606d',
-            ringBOpacity: 0.72,
-            nodes: '#7a5a2c',
-            nodesOpacity: 0.62,
+            core: '#cfc1ab',
+            coreOpacity: 0.5,
+            coreMetalness: 0.28,
+            coreRoughness: 0.24,
+            inner: '#b48a4f',
+            innerMetalness: 0.8,
+            innerRoughness: 0.24,
+            innerEmissive: '#6e4f24',
+            innerEmissiveIntensity: 0.14,
+            cage: '#8f6c3c',
+            cageOpacity: 0.34,
+            ringA: '#8f6c3c',
+            ringAMetalness: 0.82,
+            ringARoughness: 0.28,
+            ringB: '#6e6a64',
+            ringBOpacity: 0.6,
+            nodes: '#856436',
+            nodesOpacity: 0.52,
           }
         : {
             core: '#17171f',
             coreOpacity: 0.68,
+            coreMetalness: 0.78,
+            coreRoughness: 0.22,
             inner: '#e0c392',
+            innerMetalness: 0.9,
+            innerRoughness: 0.2,
             innerEmissive: '#4a3720',
             innerEmissiveIntensity: 0.42,
             cage: '#d6b98c',
             cageOpacity: 0.22,
             ringA: '#d6b98c',
+            ringAMetalness: 0.92,
+            ringARoughness: 0.24,
             ringB: '#8f94a0',
             ringBOpacity: 0.68,
             nodes: '#e4cfa9',
@@ -135,8 +147,8 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
         <icosahedronGeometry args={[1.05, 1]} />
         <meshPhysicalMaterial
           color={palette.core}
-          metalness={isLight ? 0.62 : 0.78}
-          roughness={isLight ? 0.3 : 0.22}
+          metalness={palette.coreMetalness}
+          roughness={palette.coreRoughness}
           transparent
           opacity={palette.coreOpacity}
           depthWrite={false}
@@ -154,8 +166,8 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
         <octahedronGeometry args={[1, 0]} />
         <meshStandardMaterial
           color={palette.inner}
-          metalness={0.9}
-          roughness={0.2}
+          metalness={palette.innerMetalness}
+          roughness={palette.innerRoughness}
           emissive={palette.innerEmissive}
           emissiveIntensity={palette.innerEmissiveIntensity}
         />
@@ -177,8 +189,8 @@ export function KineticCore({ reducedMotion = false, theme = 'dark' }) {
         <torusGeometry args={[1.68, 0.012, 16, 128]} />
         <meshStandardMaterial
           color={palette.ringA}
-          metalness={0.92}
-          roughness={0.24}
+          metalness={palette.ringAMetalness}
+          roughness={palette.ringARoughness}
         />
       </mesh>
 

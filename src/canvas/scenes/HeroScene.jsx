@@ -59,46 +59,46 @@ export function HeroScene({ theme = 'dark' }) {
               )
             }}
           >
-            <ambientLight intensity={isLight ? 0.55 : 0.28} />
+            <ambientLight intensity={isLight ? 0.72 : 0.28} />
             <directionalLight
               position={[5, 6, 5]}
-              intensity={isLight ? 1.85 : 1.7}
-              color={isLight ? '#fff7eb' : '#f2e2c7'}
+              intensity={isLight ? 1.55 : 1.7}
+              color={isLight ? '#fff8ec' : '#f2e2c7'}
             />
             <directionalLight
               position={[-5, -3, -4]}
-              intensity={isLight ? 0.95 : 0.75}
-              color={isLight ? '#d8e0eb' : '#b4c2d8'}
+              intensity={isLight ? 0.85 : 0.75}
+              color={isLight ? '#e4dfd7' : '#b4c2d8'}
             />
             <pointLight
               position={[0, 2.5, 3]}
-              intensity={isLight ? 0.6 : 0.5}
-              color={isLight ? '#c8a36c' : '#d6b98c'}
+              intensity={isLight ? 0.45 : 0.5}
+              color={isLight ? '#d8bc90' : '#d6b98c'}
             />
 
             <Environment resolution={128} frames={1}>
               <Lightformer
                 form="ring"
-                intensity={1.6}
+                intensity={isLight ? 1.45 : 1.6}
                 position={[0, 4, 2]}
                 scale={6}
-                color="#f4e6ce"
+                color={isLight ? '#fff9ee' : '#f4e6ce'}
               />
               <Lightformer
                 form="rect"
-                intensity={1.2}
+                intensity={isLight ? 1.1 : 1.2}
                 position={[-5, 1, 2]}
                 rotation={[0, Math.PI / 2, 0]}
                 scale={[6, 3, 1]}
-                color="#b8c7dc"
+                color={isLight ? '#ebe5db' : '#b8c7dc'}
               />
               <Lightformer
                 form="rect"
-                intensity={1.0}
+                intensity={isLight ? 1.0 : 1.0}
                 position={[5, -2, -2]}
                 rotation={[0, -Math.PI / 2, 0]}
                 scale={[5, 2, 1]}
-                color="#d6b98c"
+                color={isLight ? '#cfa974' : '#d6b98c'}
               />
             </Environment>
 
