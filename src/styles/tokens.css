@@ -1,0 +1,51 @@
+:root {
+  /* Core nocturnal obsidian palette */
+  --color-bg: #09090b;
+  --color-bg-elevated: #101014;
+  --color-surface: rgba(18, 18, 22, 0.72);
+  --color-surface-solid: #121216;
+  --color-surface-hover: rgba(244, 244, 245, 0.06);
+
+  /* Accessible typography inks against #09090b */
+  --color-text: #f4f4f5;
+  --color-text-secondary: #b4b4bd;
+  --color-text-muted: #8e8e98;
+
+  /* Hairline structural borders */
+  --color-border: rgba(244, 244, 245, 0.1);
+  --color-border-strong: rgba(244, 244, 245, 0.22);
+
+  /* Refined warm champagne accent */
+  --color-accent: #d6b98c;
+  --color-accent-hover: #e5cca3;
+  --color-accent-soft: rgba(214, 185, 140, 0.12);
+  --color-accent-border: rgba(214, 185, 140, 0.34);
+  --color-accent-ink: #09090b;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & spacing */
+  --container-max: 1360px;
+  --nav-height: 76px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-med: 320ms;
+
+  /* Layers */
+  --z-grain: 5;
+  --z-content: 10;
+  --z-nav: 40;
+  --z-overlay: 50;
+  --z-toast: 60;
+}

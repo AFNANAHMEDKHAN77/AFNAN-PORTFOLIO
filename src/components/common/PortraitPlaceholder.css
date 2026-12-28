@@ -1,0 +1,100 @@
+.portrait-frame {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.portrait-frame__media {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color var(--duration-med) var(--ease-out),
+    box-shadow var(--duration-med) var(--ease-out),
+    transform var(--duration-med) var(--ease-out);
+}
+
+.portrait-frame--sm .portrait-frame__media {
+  width: 68px;
+  height: 68px;
+}
+
+.portrait-frame--md .portrait-frame__media {
+  width: 86px;
+  height: 86px;
+}
+
+.portrait-frame--lg .portrait-frame__media {
+  width: 124px;
+  height: 124px;
+}
+
+.portrait-frame--photo .portrait-frame__media {
+  border: 1.5px solid var(--color-accent-border);
+  background-color: var(--color-bg-elevated);
+  box-shadow:
+    0 0 0 5px rgba(214, 185, 140, 0.055),
+    0 14px 32px rgba(0, 0, 0, 0.48);
+}
+
+.portrait-frame--lg.portrait-frame--photo .portrait-frame__media {
+  box-shadow:
+    0 0 0 6px rgba(214, 185, 140, 0.06),
+    0 18px 38px rgba(0, 0, 0, 0.54);
+}
+
+.portrait-frame--photo:hover .portrait-frame__media {
+  border-color: var(--color-accent);
+  box-shadow:
+    0 0 0 6px rgba(214, 185, 140, 0.1),
+    0 16px 34px rgba(0, 0, 0, 0.52);
+}
+
+.portrait-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  /* Trim the outer circular black corner edge seamlessly */
+  transform: scale(1.045);
+  transition: transform var(--duration-med) var(--ease-out);
+}
+
+.portrait-frame--photo:hover .portrait-frame__img {
+  transform: scale(1.08);
+}
+
+.portrait-frame--placeholder .portrait-frame__media {
+  border: 1px dashed var(--color-border-strong);
+  background: linear-gradient(
+    160deg,
+    rgba(244, 244, 245, 0.04) 0%,
+    rgba(214, 185, 140, 0.04) 100%
+  );
+  color: var(--color-text-muted);
+}
+
+.portrait-frame--placeholder:hover .portrait-frame__media {
+  border-color: var(--color-accent-border);
+  color: var(--color-accent);
+}
+
+.portrait-frame__icon {
+  opacity: 0.85;
+}
+
+@media (max-width: 520px) {
+  .portrait-frame--md .portrait-frame__media {
+    width: 72px;
+    height: 72px;
+  }
+
+  .portrait-frame--lg .portrait-frame__media {
+    width: 108px;
+    height: 108px;
+  }
+}
